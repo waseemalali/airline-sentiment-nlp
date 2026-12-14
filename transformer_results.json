@@ -1,0 +1,113 @@
+{
+  "env": {
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "transformers": "5.27.1",
+    "python": "3.12.10",
+    "max_len": 96,
+    "batch_size": 32
+  },
+  "svm_test": {
+    "macro_f1": 0.7733,
+    "accuracy": 0.8259,
+    "f1_negative": 0.8932,
+    "f1_neutral": 0.674,
+    "f1_positive": 0.7526
+  },
+  "models": {
+    "twitter_roberta_ready_made": {
+      "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "trained_on_our_data": false,
+      "macro_f1": 0.7261,
+      "accuracy": 0.7624,
+      "f1_negative": 0.8401,
+      "f1_neutral": 0.5787,
+      "f1_positive": 0.7595,
+      "minutes": 0.69
+    },
+    "distilbert_fine_tuned": {
+      "model": "distilbert/distilbert-base-uncased",
+      "trained_on_our_data": true,
+      "macro_f1": 0.7818,
+      "accuracy": 0.828,
+      "f1_negative": 0.8935,
+      "f1_neutral": 0.6678,
+      "f1_positive": 0.7842,
+      "val_macro_f1_by_epoch": [
+        0.7931,
+        0.8087,
+        0.8113
+      ],
+      "best_epoch": 3,
+      "train_minutes": 1.22,
+      "lr": 5e-05,
+      "epochs": 3
+    },
+    "twitter_roberta_fine_tuned": {
+      "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+      "trained_on_our_data": true,
+      "macro_f1": 0.8133,
+      "accuracy": 0.8543,
+      "f1_negative": 0.9136,
+      "f1_neutral": 0.7126,
+      "f1_positive": 0.8138,
+      "val_macro_f1_by_epoch": [
+        0.8313,
+        0.8188,
+        0.8317
+      ],
+      "best_epoch": 3,
+      "train_minutes": 2.22,
+      "lr": 2e-05,
+      "epochs": 3
+    }
+  },
+  "best_transformer": "twitter_roberta_fine_tuned",
+  "best_confusion_matrix": [
+    [
+      1629,
+      148,
+      36
+    ],
+    [
+      100,
+      440,
+      53
+    ],
+    [
+      24,
+      54,
+      365
+    ]
+  ],
+  "svm_errors": 496,
+  "svm_errors_fixed_by_best": 235,
+  "new_errors_by_best": 154,
+  "showcase": [
+    {
+      "tweet": "@SouthwestAir never lets me down!!!",
+      "actual": "positive",
+      "svm": "negative",
+      "Twitter-RoBERTa, ready-made": "positive",
+      "DistilBERT, fine-tuned": "negative",
+      "Twitter-RoBERTa, fine-tuned": "positive"
+    },
+    {
+      "tweet": "@SouthwestAir used to love you, but you keep rescheduling my flights.  #southworst",
+      "actual": "negative",
+      "svm": "positive",
+      "Twitter-RoBERTa, ready-made": "negative",
+      "DistilBERT, fine-tuned": "negative",
+      "Twitter-RoBERTa, fine-tuned": "negative"
+    },
+    {
+      "tweet": "@united have all 747-400s been updated with power outlets and seat-back TVs yet? Flying ORD to Tokyo-Narita on the 28th",
+      "actual": "neutral",
+      "svm": "negative",
+      "Twitter-RoBERTa, ready-made": "neutral",
+      "DistilBERT, fine-tuned": "neutral",
+      "Twitter-RoBERTa, fine-tuned": "neutral"
+    }
+  ]
+}
